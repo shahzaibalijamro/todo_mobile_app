@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/utils/date_time_utils.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/utils/date_time_utils.dart';
 
 class TaskDatePicker extends StatefulWidget {
   final Function(DateTime) onDateSelected;

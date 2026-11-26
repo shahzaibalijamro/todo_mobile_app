@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/models/user_model.dart';
-import 'package:todo_app/utils/user_utils.dart';
-import 'package:todo_app/views/login_page.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/controllers/auth_controller.dart';
+import 'package:ticked/models/user_model.dart';
+import 'package:ticked/utils/user_utils.dart';
+import 'package:ticked/views/auth/login_page.dart';
 
 import 'dart:math' as math;
 
-import 'package:todo_app/widgets/text_field.dart';
+import 'package:ticked/widgets/text_field.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -18,64 +20,19 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
+  final AuthController controller = Get.find<AuthController>();
   final fullNameController = TextEditingController(text: "Shahzaib Ali");
   final emailController = TextEditingController(text: "shahzaib@gmail.com");
   final emailFocusNode = FocusNode();
   final fullNameFocusNode = FocusNode();
   final passwordController = TextEditingController(text: "12345");
   final passwordFocusNode = FocusNode();
-  bool obscurePassword = true;
-  String? signUpError;
-  bool rememberMe = false;
 
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
-  }
-
-  void saveNewUserInMemory(User user) async {
-    final List<User> users = await getSavedUsersInMemory();
-    users.add(user);
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final List<String> usersToSave = users.map((e) => e.toJSON()).toList();
-    prefs.setStringList("users", usersToSave);
-  }
-
-  void signUp() async {
-    final email = emailController.text.trim();
-    final password = passwordController.text;
-    final fullName = fullNameController.text;
-    if (fullName.trim() == "" || password.trim() == "" || email.trim() == "") {
-      setState(() => signUpError = 'Cannot have empty fields!');
-      return;
-    }
-    final users = await getSavedUsersInMemory();
-    if (!mounted) return;
-    User? user;
-    for (final candidate in users) {
-      if (candidate.email == email && candidate.password == password) {
-        user = candidate;
-        break;
-      }
-    }
-    if (user != null) {
-      setState(() => signUpError = 'User already exists!');
-      return;
-    } else {
-      final newUser = User(name: fullName, email: email, password: password);
-      saveNewUserInMemory(newUser);
-
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const LoginScreen()),
-      );
-    }
-  }
-
-  void goToLogin() {
-    Navigator.pop(context);
   }
 
   @override
@@ -236,12 +193,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ),
             ),
             const SizedBox(height: 7),
-            if (signUpError != null) ...[
-              Text(signUpError!, style: const TextStyle(color: Colors.red)),
-            ],
+            Obx(
+              () {
+                if (controller.errorMsg.value != null) {
+                  return Text(
+                    controller.errorMsg.value!,
+                    style: const TextStyle(color: Colors.red),
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
+
             const SizedBox(height: 10),
             InkWell(
-              onTap: signUp,
+              onTap: () => controller.signUp(
+                email: emailController.text,
+                password: passwordController.text,
+                fullName: fullNameController.text,
+              ),
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
@@ -278,7 +248,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 TextButton(
                   style: TextButton.styleFrom(),
-                  onPressed: goToLogin,
+                  onPressed: controller.goToLogin,
                   child: Text(
                     "Log in",
                     style: GoogleFonts.googleSansFlex(

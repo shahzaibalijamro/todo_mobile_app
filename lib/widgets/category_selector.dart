@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/models/task_model.dart';
-import 'package:todo_app/widgets/category_pill.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/models/task_model.dart';
+import 'package:ticked/widgets/category_pill.dart';
 
 class CategorySelector extends StatefulWidget {
   final Category selectedCategory;

@@ -1,4 +1,4 @@
-# todo_app
+# Ticked
 
 A new Flutter project.
 

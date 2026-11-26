@@ -1,13 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/constants/images.dart';
-import 'package:todo_app/models/user_model.dart';
-import 'package:todo_app/views/layout_page.dart';
-import 'package:todo_app/views/login_page.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/constants/images.dart';
+import 'package:ticked/constants/routes.dart';
+import 'package:ticked/controllers/auth_controller.dart';
+import 'package:ticked/views/main_page.dart';
+import 'package:ticked/views/auth/login_page.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -18,24 +19,12 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
+  final AuthController controller = Get.find<AuthController>();
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
   Timer? _navigationTimer;
-
-  Future<String?> checkUser() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-
-    final String? userInMemory = prefs.getString('user');
-
-    if (userInMemory != null) {
-      final User user = User.fromJSON(userInMemory);
-      return user.email;
-    }
-
-    return null;
-  }
 
   @override
   void initState() {
@@ -72,27 +61,17 @@ class _SplashScreenState extends State<SplashScreen>
 
     // Navigate to LoginScreen after 2 seconds
     _navigationTimer = Timer(const Duration(seconds: 5), () async {
-      final String? userEmail = await checkUser();
+      controller.checkUser();
       if (!mounted) return;
-      Navigator.pushReplacement(
-        context,
-        PageRouteBuilder(
-          pageBuilder: (context, animation, secondaryAnimation) =>
-              userEmail != null
-              ? LayoutPageScreen(userEmail: userEmail)
-              : const LoginScreen(),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(
-              opacity: CurvedAnimation(
-                parent: animation,
-                curve: Curves.easeInOut,
-              ),
-              child: child,
-            );
-          },
-          transitionDuration: const Duration(milliseconds: 400),
-        ),
-      );
+      if (controller.user.value != null) {
+        Get.offAllNamed(
+          AppRoutes.main,
+        );
+      } else {
+        Get.offAllNamed(
+          AppRoutes.login,
+        );
+      }
     });
   }
 
@@ -186,7 +165,7 @@ class _SplashScreenState extends State<SplashScreen>
                             text: TextSpan(
                               children: [
                                 TextSpan(
-                                  text: "Todo",
+                                  text: "Ticked",
                                   style: GoogleFonts.googleSansFlex(
                                     fontSize: 34,
                                     fontWeight: FontWeight.w800,

@@ -1,4 +1,4 @@
-import 'package:todo_app/models/task_model.dart';
+import 'package:ticked/models/task_model.dart';
 
 Category getCategory({required String category}) {
   switch (category) {

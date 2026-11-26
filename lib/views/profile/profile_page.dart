@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/models/user_model.dart';
-import 'package:todo_app/utils/date_time_utils.dart';
-import 'package:todo_app/views/login_page.dart';
-import 'package:todo_app/widgets/app_bar.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/utils/date_time_utils.dart';
+import 'package:ticked/views/auth/login_page.dart';
+import 'package:ticked/widgets/app_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:todo_app/widgets/custom_toggle.dart';
+import 'package:ticked/widgets/custom_toggle.dart';
 
-import '../views/layout_page.dart';
+import '../main_page.dart';
 
 class ProfileScreen extends StatefulWidget {
-  final User user;
-  const new({super.key, required this.user});
+  const new({super.key});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();

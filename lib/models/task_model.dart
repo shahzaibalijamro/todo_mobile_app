@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:todo_app/utils/enum_utils.dart';
+import 'package:ticked/utils/enum_utils.dart';
 
 enum Category { work, health, personal, learning }
 

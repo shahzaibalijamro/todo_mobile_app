@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:todo_app/constants/colors.dart';
+import 'package:ticked/constants/colors.dart';
 
 class TaskTimePicker extends StatefulWidget {
   final Function(TimeOfDay) onTimeSelected;

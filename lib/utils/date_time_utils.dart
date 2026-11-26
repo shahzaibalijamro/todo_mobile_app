@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart';
-import 'package:todo_app/models/task_model.dart';
+import 'package:ticked/models/task_model.dart';
 
 String formatDateTimeIntoTime(DateTime dateTime) {
   return DateFormat('h:mm a').format(dateTime);

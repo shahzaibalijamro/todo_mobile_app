@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/models/task_model.dart';
-import 'package:todo_app/widgets/category_selector.dart';
-import 'package:todo_app/widgets/custom_toggle.dart';
-import 'package:todo_app/widgets/date_picker.dart';
-import 'package:todo_app/widgets/text_field.dart';
-import 'package:todo_app/widgets/time_picker.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/models/task_model.dart';
+import 'package:ticked/widgets/category_selector.dart';
+import 'package:ticked/widgets/custom_toggle.dart';
+import 'package:ticked/widgets/date_picker.dart';
+import 'package:ticked/widgets/text_field.dart';
+import 'package:ticked/widgets/time_picker.dart';
 
 class AddTaskSheet extends StatefulWidget {
   final Function(Task) onCreateTask;
@@ -59,7 +60,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
         ),
       );
 
-      Navigator.pop(context);
+      Get.back();
     }
 
     return SafeArea(
@@ -104,9 +105,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                     padding: EdgeInsets.zero,
                     iconSize: 25,
                     tooltip: "Close",
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
+                    onPressed: Get.back,
                     icon: const Icon(Icons.close, color: AppColors.mutedText),
                   ),
                 ],

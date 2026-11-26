@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:todo_app/models/user_model.dart';
+import 'package:ticked/models/user_model.dart';
 
 Future<User?> findUser({required String email}) async {
   final users = await getSavedUsersInMemory();

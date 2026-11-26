@@ -1,23 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/models/task_model.dart';
-import 'package:todo_app/models/user_model.dart';
-import 'package:todo_app/widgets/bottom_add_task_sheet.dart';
-import 'package:todo_app/widgets/bottom_edit_task_sheet.dart';
-import 'package:todo_app/widgets/tasks_section.dart';
-import 'package:todo_app/widgets/app_bar.dart';
-import 'package:todo_app/widgets/progress_section.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/models/task_model.dart';
+import 'package:ticked/widgets/bottom_add_task_sheet.dart';
+import 'package:ticked/widgets/bottom_edit_task_sheet.dart';
+import 'package:ticked/widgets/tasks_section.dart';
+import 'package:ticked/widgets/app_bar.dart';
+import 'package:ticked/widgets/progress_section.dart';
 
-class TaskScreen extends StatefulWidget {
-  final User user;
-  const new({super.key, required this.user});
+class HomeScreen extends StatefulWidget {
+  const new({super.key});
 
   @override
-  State<TaskScreen> createState() => _TaskScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _TaskScreenState extends State<TaskScreen> {
+class _HomeScreenState extends State<HomeScreen> {
   List<Task> taskList = [];
   bool isLoading = true;
 

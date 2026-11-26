@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
-import 'package:todo_app/constants/animations.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/models/task_model.dart';
-import 'package:todo_app/widgets/task_tiles.dart';
+import 'package:ticked/constants/animations.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/models/task_model.dart';
+import 'package:ticked/widgets/task_tiles.dart';
 
 class TasksSection extends StatefulWidget {
   final Function({bool forEdit, Task? currentTask, int? index}) openModalSheet;

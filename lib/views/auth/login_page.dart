@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/models/user_model.dart';
-import 'package:todo_app/utils/user_utils.dart';
-import 'package:todo_app/views/layout_page.dart';
-
-import './signup_page.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/controllers/auth_controller.dart';
 
 import 'dart:math' as math;
 
-import 'package:todo_app/widgets/text_field.dart';
+import 'package:ticked/widgets/text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -20,67 +16,17 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final AuthController controller = Get.find<AuthController>();
   final emailController = TextEditingController(text: "shahzaib@gmail.com");
   final emailFocusNode = FocusNode();
   final passwordController = TextEditingController(text: "12345");
   final passwordFocusNode = FocusNode();
-  bool obscurePassword = true;
-  String? loginError;
-  bool rememberMe = false;
 
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
-  }
-
-  void goToSignUp() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) {
-          return const SignUpScreen();
-        },
-      ),
-    );
-  }
-
-  void rememberUser(User user) async {
-    final userInString = user.toJSON();
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('user', userInString);
-  }
-
-  void login() async {
-    final email = emailController.text.trim().toLowerCase();
-    final password = passwordController.text;
-    User? user;
-    final users = await getSavedUsersInMemory();
-    if (!mounted) return;
-    for (final candidate in users) {
-      if (candidate.email.toLowerCase() == email &&
-          candidate.password == password) {
-        user = candidate;
-        break;
-      }
-    }
-
-    if (user == null) {
-      setState(() => loginError = 'Email or password is incorrect');
-      return;
-    }
-
-    if (rememberMe) {
-      rememberUser(user);
-    }
-
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (_) => LayoutPageScreen(userEmail: user!.email),
-      ),
-    );
   }
 
   @override
@@ -215,9 +161,18 @@ class _LoginScreenState extends State<LoginScreen> {
               ],
             ),
             const SizedBox(height: 7),
-            if (loginError != null) ...[
-              Text(loginError!, style: const TextStyle(color: Colors.red)),
-            ],
+            Obx(
+              () {
+                if (controller.errorMsg.value != null) {
+                  return Text(
+                    controller.errorMsg.value!,
+                    style: const TextStyle(color: Colors.red),
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
+
             Row(
               children: [
                 Expanded(
@@ -228,59 +183,37 @@ class _LoginScreenState extends State<LoginScreen> {
                       highlightColor: Colors.transparent,
                       hoverColor: Colors.transparent,
                     ),
-                    child: CheckboxListTile(
-                      overlayColor: const WidgetStatePropertyAll(
-                        Colors.transparent,
-                      ),
-                      hoverColor: Colors.transparent,
-                      side: const BorderSide(color: AppColors.mutedText),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      activeColor: AppColors.primaryPurple,
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      value: rememberMe,
-                      horizontalTitleGap: 0,
-                      onChanged: (value) {
-                        setState(() {
-                          rememberMe = !rememberMe;
-                        });
+                    child: Obx(
+                      () {
+                        return CheckboxListTile(
+                          overlayColor: const WidgetStatePropertyAll(
+                            Colors.transparent,
+                          ),
+                          hoverColor: Colors.transparent,
+                          side: const BorderSide(color: AppColors.mutedText),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          activeColor: AppColors.primaryPurple,
+                          contentPadding: EdgeInsets.zero,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          value: controller.rememberMe.value,
+                          horizontalTitleGap: 0,
+                          onChanged: (value) => controller.toggleRememberMe(),
+                          title: Text(
+                            "Remember me",
+                            style: GoogleFonts.googleSansFlex(
+                              color: AppColors.mutedText,
+                              fontWeight: FontWeight.w400,
+                              fontSize: 16,
+                              height: 1,
+                            ),
+                          ),
+                        );
                       },
-                      title: Text(
-                        "Remember me",
-                        style: GoogleFonts.googleSansFlex(
-                          color: AppColors.mutedText,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 16,
-                          height: 1,
-                        ),
-                      ),
                     ),
                   ),
                 ),
-                // Checkbox(
-                //   activeColor: AppColors.primaryPurple,
-                //   side: const BorderSide(color: AppColors.mutedText),
-                //   shape: RoundedRectangleBorder(
-                //     borderRadius: BorderRadius.circular(6),
-                //   ),
-                //   value: rememberMe,
-                //   onChanged: (value) {
-                //     setState(() {
-                //       rememberMe = !rememberMe;
-                //     });
-                //   },
-                // ),
-                // Text(
-                //   "Remember me",
-                //   style: GoogleFonts.googleSansFlex(
-                //     color: AppColors.mutedText,
-                //     fontWeight: FontWeight.w400,
-                //     fontSize: 14,
-                //   ),
-                // ),
-                // const Spacer(),
                 TextButton(
                   onPressed: () {},
                   child: Text(
@@ -296,7 +229,10 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             const SizedBox(height: 10),
             InkWell(
-              onTap: login,
+              onTap: () => controller.login(
+                email: emailController.text,
+                password: passwordController.text,
+              ),
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
@@ -395,7 +331,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 TextButton(
                   style: TextButton.styleFrom(),
-                  onPressed: goToSignUp,
+                  onPressed: controller.goToSignUp,
                   child: Text(
                     "Create an account",
                     style: GoogleFonts.googleSansFlex(

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:todo_app/constants/colors.dart';
-import 'package:todo_app/views/layout_page.dart';
-import 'package:todo_app/widgets/app_bar.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/views/main_page.dart';
+import 'package:ticked/widgets/app_bar.dart';
 
 class CalendarScreen extends StatefulWidget {
   const new({super.key});
@@ -14,7 +14,7 @@ class CalendarScreen extends StatefulWidget {
 class _CalendarScreenState extends State<CalendarScreen> {
   Widget weekSection() {
     return Container(
-      padding: EdgeInsets.all(8),
+      padding: const EdgeInsets.all(8),
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.whiteCards,
@@ -38,12 +38,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 children: [
                   InkWell(
                     child: Container(
-                      padding: EdgeInsets.all(10),
+                      padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         color: AppColors.paleLavender,
                         borderRadius: BorderRadius.circular(50),
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.arrow_back_ios,
                         color: AppColors.primaryPurple,
                         size: 16,
@@ -53,12 +53,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   ),
                   InkWell(
                     child: Container(
-                      padding: EdgeInsets.all(10),
+                      padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         color: AppColors.paleLavender,
                         borderRadius: BorderRadius.circular(50),
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.arrow_forward_ios,
                         color: AppColors.primaryPurple,
                         size: 16,
@@ -79,7 +79,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget build(BuildContext context) {
     return ListView(
       children: [
-        MyAppBar(page: Screen.calendar),
+        const MyAppBar(page: Screen.calendar),
         weekSection(),
       ],
     );
