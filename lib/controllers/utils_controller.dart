@@ -58,9 +58,13 @@ class AppUtils extends GetxController {
     return await prefs!.clear();
   }
 
-  Future<List<User>> getSavedUsersInMemory() async {
-    final List<String> usersInMemory =
-        prefs!.getStringList(AppPrefKeys.user) ?? [];
+  List<User> getSavedUsersInMemory() {
+    final List<String> usersInMemory = getStringList(key: AppPrefKeys.users);
+    print(usersInMemory);
     return usersInMemory.map((i) => User.fromJSON(i)).toList();
+  }
+
+  List<String> getStringList({required String key}) {
+    return prefs!.getStringList(key) ?? [];
   }
 }

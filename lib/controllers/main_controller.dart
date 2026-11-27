@@ -20,7 +20,7 @@ class MainController extends GetxController {
 
   List<NavigationTab> get appTabs => [
     NavigationTab(
-      screen: const HomeScreen(),
+      screen: HomeScreen(),
       barItem: AppPages.bottomNavItems[0],
     ),
     NavigationTab(

@@ -79,7 +79,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget build(BuildContext context) {
     return ListView(
       children: [
-        const MyAppBar(page: Screen.calendar),
+        const MyAppBar(),
         weekSection(),
       ],
     );

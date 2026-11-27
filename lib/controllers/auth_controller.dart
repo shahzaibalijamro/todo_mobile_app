@@ -25,30 +25,35 @@ class AuthController extends GetxController {
     required String email,
     required String password,
   }) async {
-    User? user;
-    final users = await utils.getSavedUsersInMemory();
+    User? checkUser;
+    final users = utils.getSavedUsersInMemory();
     for (final candidate in users) {
       if (candidate.email.toLowerCase() == email &&
           candidate.password == password) {
-        user = candidate;
+        checkUser = candidate;
         break;
       }
     }
 
-    if (user == null) {
+    if (checkUser == null) {
       errorMsg.value = 'Email or password is incorrect';
       return;
     }
 
     if (rememberMe.value) {
-      final userInString = user.toJSON();
+      final userInString = checkUser.toJSON();
       await utils.storeStringInPrefs(
         key: AppPrefKeys.user,
         value: userInString,
       );
     }
-
+    user.value = checkUser;
     Get.offAllNamed(AppRoutes.main);
+  }
+
+  void logOut() async {
+    await utils.removeKeyFromPrefs(key: AppPrefKeys.user);
+    Get.offAllNamed(AppRoutes.login);
   }
 
   void signUp({
@@ -87,6 +92,13 @@ class AuthController extends GetxController {
     }
   }
 
-  void goToSignUp() => Get.toNamed(AppRoutes.register);
-  void goToLogin() => Get.back();
+  void goToSignUp() {
+    errorMsg.value = null;
+    Get.toNamed(AppRoutes.register);
+  }
+
+  void goToLogin() {
+    errorMsg.value = null;
+    Get.back();
+  }
 }

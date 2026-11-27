@@ -1,16 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:ticked/constants/colors.dart';
 import 'package:ticked/controllers/main_controller.dart';
-import 'package:ticked/utils/user_utils.dart';
-import 'package:ticked/views/calendar/calendar_page.dart';
-import 'package:ticked/views/focus/focus_page.dart';
-import 'package:ticked/views/home/home_page.dart';
-import 'package:ticked/views/auth/login_page.dart';
-import 'package:ticked/views/profile/profile_page.dart';
-import 'package:ticked/models/user_model.dart';
+import 'package:ticked/controllers/task_controller.dart';
 
 enum Screen { home, calendar, focus, profile }
 
@@ -22,18 +14,8 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  final MainController controller = Get.find<MainController>();
-  int currentIndex = 0;
-  bool isLoading = true;
-
-  final List<Widget> screens = [
-    HomeScreen(),
-    const CalendarScreen(),
-    const FocusScreen(),
-    ProfileScreen(),
-  ];
-
-  // User? getUser (String email) async => await findUser(email: email);
+  final MainController controller = Get.put(MainController());
+  final TaskController taskController = Get.put(TaskController());
 
   @override
   void initState() {
@@ -61,6 +43,8 @@ class _MainScreenState extends State<MainScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Obx(() {
+          final screens = controller.screens;
+          final currentIndex = controller.currentScreenIndex.value;
           return screens[currentIndex];
         }),
       ),
@@ -73,7 +57,7 @@ class _MainScreenState extends State<MainScreen> {
         iconSize: 30,
         type: BottomNavigationBarType.fixed,
         backgroundColor: AppColors.whiteCards,
-        currentIndex: currentIndex,
+        currentIndex: controller.currentScreenIndex.value,
         onTap: controller.switchScreens,
         items: controller.navItems,
       ),

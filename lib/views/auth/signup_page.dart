@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ticked/constants/colors.dart';
 import 'package:ticked/controllers/auth_controller.dart';
-import 'package:ticked/models/user_model.dart';
-import 'package:ticked/utils/user_utils.dart';
-import 'package:ticked/views/auth/login_page.dart';
 
 import 'dart:math' as math;
 
@@ -50,7 +46,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 clipBehavior: Clip.none,
                 children: [
                   Container(
-                    // backgroundImage: AssetImage("assets/images/image.png"),
                     decoration: BoxDecoration(
                       color: AppColors.paleLavender,
                       borderRadius: BorderRadius.circular(30),

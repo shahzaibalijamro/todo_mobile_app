@@ -21,10 +21,6 @@ String formatDateForDatePicker(DateTime dateTime) {
   return DateFormat("dd/MM/yyyy").format(dateTime);
 }
 
-List<Task> getCompletedTasks(List<Task> taskList) {
-  return taskList.where((element) => element.isCompleted).toList();
-}
-
 String isMorningOrAfterNoon() {
   final DateTime rightNow = DateTime.now();
   final period = DateFormat('a').format(rightNow);

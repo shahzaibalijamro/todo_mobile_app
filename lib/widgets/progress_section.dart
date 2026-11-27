@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ticked/constants/colors.dart';
-import 'package:ticked/models/task_model.dart';
-import 'package:ticked/utils/date_time_utils.dart';
+import 'package:ticked/controllers/task_controller.dart';
 
 class ProgressSection extends StatelessWidget {
-  final List<Task> taskList;
-
-  const new({super.key, required this.taskList});
+  ProgressSection({super.key});
+  final TaskController controller = Get.find<TaskController>();
 
   @override
   Widget build(BuildContext context) {
-    final completedTasks = getCompletedTasks(taskList).length;
-    final totalTasks = taskList.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -24,13 +21,22 @@ class ProgressSection extends StatelessWidget {
             color: AppColors.darkNavyText,
           ),
         ),
-        Text(
-          "$totalTasks tasks · $completedTasks completed",
-          style: GoogleFonts.googleSansFlex(
-            fontWeight: FontWeight.w500,
-            color: AppColors.mutedText,
-            fontSize: 17,
-          ),
+        Obx(
+          () {
+            final totalTasks = controller.taskList.length;
+            final completedTasks = controller.taskList
+                .where((element) => element.isCompleted)
+                .toList()
+                .length;
+            return Text(
+              "$totalTasks tasks · $completedTasks completed",
+              style: GoogleFonts.googleSansFlex(
+                fontWeight: FontWeight.w500,
+                color: AppColors.mutedText,
+                fontSize: 17,
+              ),
+            );
+          },
         ),
         Container(
           margin: const EdgeInsets.symmetric(vertical: 15),
@@ -56,22 +62,43 @@ class ProgressSection extends StatelessWidget {
                         color: AppColors.darkNavyText,
                       ),
                     ),
-                    Text(
-                      "$completedTasks of $totalTasks tasks done",
-                      style: GoogleFonts.googleSansFlex(
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.mutedText,
-                        fontSize: 16,
-                      ),
+                    Obx(
+                      () {
+                        final totalTasks = controller.taskList.length;
+                        final completedTasks = controller.taskList
+                            .where((element) => element.isCompleted)
+                            .toList()
+                            .length;
+                        return Text(
+                          "$completedTasks of $totalTasks tasks done",
+                          style: GoogleFonts.googleSansFlex(
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.mutedText,
+                            fontSize: 16,
+                          ),
+                        );
+                      },
                     ),
                     const SizedBox(height: 10),
-                    LinearProgressIndicator(
-                      borderRadius: BorderRadius.circular(12),
-                      value: totalTasks == 0 ? 0 : completedTasks / totalTasks,
-                      minHeight: 14,
-                      color: AppColors.primaryPurple,
-                      backgroundColor: AppColors.secondaryBackgroundColor,
+                    Obx(
+                      () {
+                        final totalTasks = controller.taskList.length;
+                        final completedTasks = controller.taskList
+                            .where((element) => element.isCompleted)
+                            .toList()
+                            .length;
+                        return LinearProgressIndicator(
+                          borderRadius: BorderRadius.circular(12),
+                          value: totalTasks == 0
+                              ? 0
+                              : completedTasks / totalTasks,
+                          minHeight: 14,
+                          color: AppColors.primaryPurple,
+                          backgroundColor: AppColors.secondaryBackgroundColor,
+                        );
+                      },
                     ),
+
                     // progress
                   ],
                 ),

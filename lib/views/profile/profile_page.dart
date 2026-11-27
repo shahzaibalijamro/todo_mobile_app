@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:get/get.dart';
 import 'package:ticked/constants/colors.dart';
+import 'package:ticked/controllers/auth_controller.dart';
 import 'package:ticked/utils/date_time_utils.dart';
-import 'package:ticked/views/auth/login_page.dart';
 import 'package:ticked/widgets/app_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ticked/widgets/custom_toggle.dart';
-
-import '../main_page.dart';
 
 class ProfileScreen extends StatefulWidget {
   const new({super.key});
@@ -17,21 +15,14 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  final AuthController controller = Get.find<AuthController>();
   TextEditingController emailController = TextEditingController();
   bool remindMe = true;
 
-  void logOut() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.remove('user');
-    if (!mounted) return;
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (context) {
-          return const LoginScreen();
-        },
-      ),
-    );
+  @override
+  void dispose() {
+    super.dispose();
+    emailController.dispose();
   }
 
   @override
@@ -41,7 +32,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       body: ListView(
         physics: const BouncingScrollPhysics(),
         children: [
-          const MyAppBar(page: Screen.profile),
+          const MyAppBar(),
           const SizedBox(height: 10),
           Column(
             children: [
@@ -62,22 +53,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
               const SizedBox(height: 15),
-              Text(
-                widget.user.name,
-                style: GoogleFonts.googleSansFlex(
-                  fontSize: 30,
-                  fontWeight: const FontWeight(800),
-                  color: AppColors.darkNavyText,
-                ),
-              ),
-              Text(
-                widget.user.email,
-                style: GoogleFonts.googleSansFlex(
-                  fontSize: 22,
-                  fontWeight: const FontWeight(500),
-                  color: AppColors.mutedText,
-                ),
-              ),
+              Obx(() {
+                final name = controller.user.value!.name;
+                return Text(
+                  name,
+                  style: GoogleFonts.googleSansFlex(
+                    fontSize: 30,
+                    fontWeight: const FontWeight(800),
+                    color: AppColors.darkNavyText,
+                  ),
+                );
+              }),
+              Obx(() {
+                final email = controller.user.value!.email;
+                return Text(
+                  email,
+                  style: GoogleFonts.googleSansFlex(
+                    fontSize: 22,
+                    fontWeight: const FontWeight(500),
+                    color: AppColors.mutedText,
+                  ),
+                );
+              }),
             ],
           ),
           const SizedBox(height: 20),
@@ -288,7 +285,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              onPressed: logOut,
+              onPressed: controller.logOut,
               label: Text(
                 "Log out",
                 style: GoogleFonts.googleSansFlex(color: Colors.red),

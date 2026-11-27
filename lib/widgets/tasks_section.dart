@@ -1,27 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:ticked/constants/animations.dart';
 import 'package:ticked/constants/colors.dart';
+import 'package:ticked/controllers/task_controller.dart';
 import 'package:ticked/models/task_model.dart';
 import 'package:ticked/widgets/task_tiles.dart';
 
-class TasksSection extends StatefulWidget {
-  final Function({bool forEdit, Task? currentTask, int? index}) openModalSheet;
-  final Function() updateState;
-  final List<Task> taskList;
-  const new({
+class TasksSection extends StatelessWidget {
+  TasksSection({
     super.key,
-    required this.openModalSheet,
-    required this.updateState,
-    required this.taskList,
   });
+  final TaskController controller = Get.find<TaskController>();
 
-  @override
-  State<TasksSection> createState() => _TasksSectionState();
-}
-
-class _TasksSectionState extends State<TasksSection> {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -63,41 +55,50 @@ class _TasksSectionState extends State<TasksSection> {
             ),
           ],
         ),
-        if (widget.taskList.isEmpty) ...[
-          const SizedBox(height: 20),
-          Center(
-            child: Lottie.asset(AppAnimations.nothingAnimation, height: 250),
-          ),
-          Center(
-            child: Text(
-              "No tasks yet",
-              style: GoogleFonts.googleSansFlex(
-                color: AppColors.mutedText,
-                fontSize: 24,
-              ),
-            ),
-          ),
-          const SizedBox(height: 50),
-        ] else ...[
-          ListView.builder(
+        Obx(() {
+          final taskList = controller.taskList;
+          if (taskList.isEmpty) {
+            return Column(
+              children: [
+                const SizedBox(height: 20),
+                Center(
+                  child: Lottie.asset(
+                    AppAnimations.nothingAnimation,
+                    height: 250,
+                  ),
+                ),
+                Center(
+                  child: Text(
+                    "No tasks yet",
+                    style: GoogleFonts.googleSansFlex(
+                      color: AppColors.mutedText,
+                      fontSize: 24,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 50),
+              ],
+            );
+          }
+
+          return ListView.builder(
             // This list is inside the page's main ListView. Let it take only
             // the space its rows need and let the parent handle scrolling.
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.only(top: 10, bottom: 50),
             itemBuilder: (context, index) {
-              final Task currentTask = widget.taskList[index];
-              return taskTile(
-                widget.updateState,
-                currentTask,
-                context,
-                widget.openModalSheet,
-                index,
+              final Task currentTask = taskList[index];
+              return TaskTile(
+                currentTask: currentTask,
+                currentIndex: index,
+                toggleTaskStatus: controller.toggleTaskStatus,
+                openModalSheet: controller.openModalSheet,
               );
             },
-            itemCount: widget.taskList.length,
-          ),
-        ],
+            itemCount: taskList.length,
+          );
+        }),
       ],
     );
   }
