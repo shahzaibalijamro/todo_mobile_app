@@ -49,6 +49,7 @@ class TaskController extends GetxController {
 
   void toggleTaskStatus(int index) {
     taskList[index].isCompleted = !taskList[index].isCompleted;
+    taskList.refresh();
     updateTasksInMemory();
   }
 

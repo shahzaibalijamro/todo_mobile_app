@@ -32,7 +32,7 @@ class _MainScreenState extends State<MainScreen> {
         backgroundColor: AppColors.primaryPurple,
         shape: const CircleBorder(),
         onPressed: () {
-          // openModalSheet();
+          taskController.openModalSheet();
         },
         child: const Icon(
           Icons.add,

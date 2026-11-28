@@ -38,7 +38,6 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final double bottomPadding = MediaQuery.of(context).viewInsets.bottom + 10;
     void createTask() {
       if (taskController.text == "") {
         return;
@@ -74,7 +73,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
             topRight: Radius.circular(25),
           ),
         ),
-        padding: EdgeInsets.fromLTRB(20, 10, 20, bottomPadding),
+        padding: EdgeInsets.fromLTRB(20, 10, 20, 10),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -101,7 +100,6 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                   ),
                   IconButton(
                     color: Colors.black,
-                    hoverColor: Colors.black,
                     padding: EdgeInsets.zero,
                     iconSize: 25,
                     tooltip: "Close",
@@ -127,7 +125,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                   CustomTextField(
                     controller: taskController,
                     hint: "What do you need to do?",
-                    autoFocused: true,
+                    autoFocused: false,
                     minLines: 1,
                     maxLines: 1,
                   ),

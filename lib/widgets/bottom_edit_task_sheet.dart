@@ -62,7 +62,6 @@ class _EditTaskSheetState extends State<EditTaskSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final double bottomPadding = MediaQuery.of(context).viewInsets.bottom + 10;
     void createTask() {
       if (taskController.text == "") {
         return;
@@ -98,7 +97,7 @@ class _EditTaskSheetState extends State<EditTaskSheet> {
             topRight: Radius.circular(25),
           ),
         ),
-        padding: EdgeInsets.fromLTRB(20, 10, 20, bottomPadding),
+        padding: EdgeInsets.fromLTRB(20, 10, 20, 0),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,

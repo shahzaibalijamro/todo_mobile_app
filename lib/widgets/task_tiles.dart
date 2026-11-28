@@ -33,29 +33,27 @@ class TaskTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         spacing: 15,
         children: [
-          Obx(
-            () => Container(
-              width: 35,
-              height: 35,
-              decoration: BoxDecoration(
-                color: currentTask.isCompleted
-                    ? AppColors.primaryPurple
-                    : Colors.transparent,
-                border: BoxBorder.all(
-                  width: currentTask.isCompleted ? 0 : 1,
-                  color: AppColors.mutedText,
-                ),
-                borderRadius: BorderRadius.circular(50),
+          Container(
+            width: 35,
+            height: 35,
+            decoration: BoxDecoration(
+              color: currentTask.isCompleted
+                  ? AppColors.primaryPurple
+                  : Colors.transparent,
+              border: BoxBorder.all(
+                width: currentTask.isCompleted ? 0 : 1,
+                color: AppColors.mutedText,
               ),
-              child: IconButton(
-                iconSize: 20,
-                onPressed: () => toggleTaskStatus(currentIndex),
-                icon: Icon(
-                  Icons.check,
-                  color: currentTask.isCompleted
-                      ? Colors.white
-                      : Colors.transparent,
-                ),
+              borderRadius: BorderRadius.circular(50),
+            ),
+            child: IconButton(
+              iconSize: 20,
+              onPressed: () => toggleTaskStatus(currentIndex),
+              icon: Icon(
+                Icons.check,
+                color: currentTask.isCompleted
+                    ? Colors.white
+                    : Colors.transparent,
               ),
             ),
           ),
@@ -64,20 +62,18 @@ class TaskTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 4,
               children: [
-                Obx(
-                  () => Text(
-                    currentTask.name,
-                    style: GoogleFonts.googleSansFlex(
-                      fontSize: 16,
-                      fontWeight: const FontWeight(600),
-                      color: currentTask.isCompleted
-                          ? AppColors.mutedText
-                          : AppColors.darkNavyText,
+                Text(
+                  currentTask.name,
+                  style: GoogleFonts.googleSansFlex(
+                    fontSize: 16,
+                    fontWeight: const FontWeight(600),
+                    color: currentTask.isCompleted
+                        ? AppColors.mutedText
+                        : AppColors.darkNavyText,
 
-                      decoration: currentTask.isCompleted
-                          ? TextDecoration.lineThrough
-                          : TextDecoration.none,
-                    ),
+                    decoration: currentTask.isCompleted
+                        ? TextDecoration.lineThrough
+                        : TextDecoration.none,
                   ),
                 ),
                 Row(

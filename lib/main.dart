@@ -23,6 +23,7 @@ class MyApp extends StatelessWidget {
       title: 'Ticked',
       home: const SplashScreen(),
       themeMode: ThemeMode.light,
+      theme: ThemeData(splashColor: Colors.transparent),
       initialRoute: AppPages.initial,
       getPages: AppPages.routes,
       debugShowCheckedModeBanner: false,

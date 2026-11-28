@@ -59,7 +59,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
             },
             icon: const Icon(
               Icons.visibility_off_outlined,
-              color: AppColors.mutedText,
+              color: AppColors.lightNavyText,
+              size: 21,
             ),
           ),
         );
@@ -74,7 +75,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
             },
             icon: const Icon(
               Icons.visibility_outlined,
-              color: AppColors.mutedText,
+              color: AppColors.lightNavyText,
+              size: 21,
             ),
           ),
         );
@@ -103,16 +105,20 @@ class _CustomTextFieldState extends State<CustomTextField> {
         textAlignVertical: TextAlignVertical.center,
         cursorHeight: 16,
         autofocus: widget.autoFocused,
-        style: GoogleFonts.googleSansFlex(
+        style: GoogleFonts.figtree(
           color: AppColors.darkNavyText,
-          fontSize: 16,
+          fontSize: 14.6,
           fontWeight: const FontWeight(500),
         ),
         decoration: InputDecoration(
           prefixIcon: widget.prefixIcon != null
               ? Padding(
                   padding: const EdgeInsets.only(left: 15, right: 15),
-                  child: Icon(widget.prefixIcon, color: AppColors.mutedText),
+                  child: Icon(
+                    widget.prefixIcon,
+                    color: AppColors.lightNavyText,
+                    size: 21,
+                  ),
                 )
               : null,
           suffixIcon: getPasswordIcon(),
@@ -132,10 +138,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
           ),
           fillColor: AppColors.whiteCards,
           hintText: widget.hint,
-          hintStyle: GoogleFonts.googleSansFlex(
+          hintStyle: GoogleFonts.figtree(
             color: AppColors.mutedText,
-            fontSize: 13,
-            fontWeight: const FontWeight(500),
+            fontSize: 14.6,
+            fontWeight: const FontWeight(400),
           ),
         ),
       ),
