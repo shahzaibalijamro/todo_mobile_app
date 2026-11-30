@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ticked/constants/colors.dart';
+import 'package:ticked/constants/vectors.dart';
 import 'package:ticked/controllers/task_controller.dart';
 
 class ProgressSection extends StatelessWidget {
@@ -15,35 +16,39 @@ class ProgressSection extends StatelessWidget {
       children: [
         Text(
           "Today",
-          style: GoogleFonts.googleSansFlex(
-            fontWeight: FontWeight.w700,
-            fontSize: 30,
+          style: GoogleFonts.figtree(
+            fontWeight: FontWeight.w800,
+            fontSize: 28,
             color: AppColors.darkNavyText,
+            height: 1.25,
           ),
         ),
         Obx(
           () {
-            final totalTasks = controller.taskList.length;
-            final completedTasks = controller.taskList
-                .where((element) => element.isCompleted)
-                .toList()
-                .length;
+            final totalTasks = controller.totalTasks;
+            final completedTasks = controller.completedTasks;
             return Text(
               "$totalTasks tasks · $completedTasks completed",
-              style: GoogleFonts.googleSansFlex(
+              style: GoogleFonts.figtree(
                 fontWeight: FontWeight.w500,
                 color: AppColors.mutedText,
-                fontSize: 17,
+                fontSize: 16,
+                height: 1.25,
               ),
             );
           },
         ),
         Container(
-          margin: const EdgeInsets.symmetric(vertical: 15),
-          padding: const EdgeInsets.all(20),
+          margin: const EdgeInsets.only(top: 12.5),
+          padding: const EdgeInsets.only(
+            top: 14.5,
+            bottom: 14.5,
+            left: 16,
+            right: 13,
+          ),
           decoration: const BoxDecoration(
             color: AppColors.paleLavender,
-            borderRadius: BorderRadius.all(Radius.circular(10)),
+            borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
           child: Row(
             spacing: 10,
@@ -56,47 +61,37 @@ class ProgressSection extends StatelessWidget {
                   children: [
                     Text(
                       "Daily progress",
-                      style: GoogleFonts.googleSansFlex(
+                      style: GoogleFonts.figtree(
                         fontWeight: FontWeight.w700,
-                        fontSize: 18,
+                        fontSize: 17,
                         color: AppColors.darkNavyText,
+                        height: 1.35,
                       ),
                     ),
                     Obx(
                       () {
-                        final totalTasks = controller.taskList.length;
-                        final completedTasks = controller.taskList
-                            .where((element) => element.isCompleted)
-                            .toList()
-                            .length;
+                        final totalTasks = controller.totalTasks;
+                        final completedTasks = controller.completedTasks;
                         return Text(
                           "$completedTasks of $totalTasks tasks done",
-                          style: GoogleFonts.googleSansFlex(
+                          style: GoogleFonts.figtree(
                             fontWeight: FontWeight.w500,
                             color: AppColors.mutedText,
                             fontSize: 16,
+                            height: 1.25,
                           ),
                         );
                       },
                     ),
                     const SizedBox(height: 10),
                     Obx(
-                      () {
-                        final totalTasks = controller.taskList.length;
-                        final completedTasks = controller.taskList
-                            .where((element) => element.isCompleted)
-                            .toList()
-                            .length;
-                        return LinearProgressIndicator(
-                          borderRadius: BorderRadius.circular(12),
-                          value: totalTasks == 0
-                              ? 0
-                              : completedTasks / totalTasks,
-                          minHeight: 14,
-                          color: AppColors.primaryPurple,
-                          backgroundColor: AppColors.secondaryBackgroundColor,
-                        );
-                      },
+                      () => LinearProgressIndicator(
+                        borderRadius: BorderRadius.circular(12),
+                        value: controller.progress,
+                        minHeight: 14,
+                        color: AppColors.primaryPurple,
+                        backgroundColor: AppColors.secondaryBackgroundColor,
+                      ),
                     ),
 
                     // progress
@@ -109,56 +104,25 @@ class ProgressSection extends StatelessWidget {
                   const CircleAvatar(
                     backgroundColor: AppColors.secondaryBackgroundColor,
                     // backgroundImage: AssetImage("assets/images/image.png"),
-                    radius: 32,
+                    radius: 27,
                     child: Icon(
                       Icons.check,
-                      size: 46,
+                      size: 40,
                       color: AppColors.primaryPurple,
                     ),
                   ),
                   Positioned(
                     top: -8,
-                    left: 5,
-                    child: Transform.rotate(
-                      angle: 1,
-                      child: Container(
-                        width: 10,
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryPurple,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        height: 4,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 1,
                     left: -15,
                     child: Transform.rotate(
-                      angle: 0.6,
-                      child: Container(
-                        width: 18,
-                        decoration: BoxDecoration(
+                      angle: -0.15,
+                      child: Center(
+                        child: Image.asset(
+                          AppVectors.twoPills,
+                          height: 20,
+                          width: 25,
                           color: AppColors.primaryPurple,
-                          borderRadius: BorderRadius.circular(50),
                         ),
-                        height: 4,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 19,
-                    left: -18,
-
-                    child: Transform.rotate(
-                      angle: 0.25,
-                      child: Container(
-                        width: 11,
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryPurple,
-                          borderRadius: BorderRadius.circular(50),
-                        ),
-                        height: 4,
                       ),
                     ),
                   ),

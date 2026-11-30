@@ -7,8 +7,6 @@ import 'package:ticked/constants/colors.dart';
 import 'package:ticked/constants/images.dart';
 import 'package:ticked/constants/routes.dart';
 import 'package:ticked/controllers/auth_controller.dart';
-import 'package:ticked/views/main_page.dart';
-import 'package:ticked/views/auth/login_page.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

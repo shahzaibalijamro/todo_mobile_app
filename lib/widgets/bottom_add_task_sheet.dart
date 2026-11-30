@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ticked/constants/colors.dart';
+import 'package:ticked/controllers/task_controller.dart';
 import 'package:ticked/models/task_model.dart';
 import 'package:ticked/widgets/category_selector.dart';
 import 'package:ticked/widgets/custom_toggle.dart';
@@ -10,16 +11,15 @@ import 'package:ticked/widgets/text_field.dart';
 import 'package:ticked/widgets/time_picker.dart';
 
 class AddTaskSheet extends StatefulWidget {
-  final Function(Task) onCreateTask;
-
-  const AddTaskSheet({super.key, required this.onCreateTask});
+  const AddTaskSheet({super.key});
 
   @override
   State<AddTaskSheet> createState() => _AddTaskSheetState();
 }
 
 class _AddTaskSheetState extends State<AddTaskSheet> {
-  final taskController = TextEditingController();
+  final TaskController controller = Get.find<TaskController>();
+  final taskNameController = TextEditingController();
   final notesController = TextEditingController();
 
   DateTime selectedDate = DateTime.now();
@@ -31,39 +31,15 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
 
   @override
   void dispose() {
-    taskController.dispose();
+    taskNameController.dispose();
     notesController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    void createTask() {
-      if (taskController.text == "") {
-        return;
-      }
-
-      widget.onCreateTask(
-        Task(
-          name: taskController.text,
-          notes: notesController.text,
-          day: DateTime(
-            selectedDate.year,
-            selectedDate.month,
-            selectedDate.day,
-            selectedTime.hour,
-            selectedTime.minute,
-          ),
-          reminder: remindMe,
-          category: selectedCategory,
-        ),
-      );
-
-      Get.back();
-    }
-
     return SafeArea(
-      top: false,
+      top: true,
       child: Container(
         width: double.infinity,
         decoration: const BoxDecoration(
@@ -73,7 +49,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
             topRight: Radius.circular(25),
           ),
         ),
-        padding: EdgeInsets.fromLTRB(20, 10, 20, 10),
+        padding: const EdgeInsets.fromLTRB(20, 8.5, 20, 6),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -86,29 +62,29 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                   color: AppColors.dragHandleColor,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                margin: const EdgeInsets.only(bottom: 5),
+                margin: const EdgeInsets.only(bottom: 16),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
                     "Add task",
-                    style: GoogleFonts.googleSansFlex(
+                    style: GoogleFonts.figtree(
                       fontWeight: FontWeight.w700,
-                      fontSize: 22,
+                      fontSize: 24,
                     ),
                   ),
-                  IconButton(
-                    color: Colors.black,
-                    padding: EdgeInsets.zero,
-                    iconSize: 25,
-                    tooltip: "Close",
-                    onPressed: Get.back,
-                    icon: const Icon(Icons.close, color: AppColors.mutedText),
+                  InkWell(
+                    onTap: Get.back,
+                    child: const Icon(
+                      Icons.close,
+                      color: AppColors.lightNavyText,
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 12),
               Column(
                 spacing: 4,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,26 +92,28 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                 children: [
                   Text(
                     "Task name",
-                    style: GoogleFonts.googleSansFlex(
+                    style: GoogleFonts.figtree(
                       color: AppColors.darkNavyText,
-                      fontWeight: const FontWeight(700),
-                      fontSize: 14,
+                      fontWeight: const FontWeight(600),
+                      fontSize: 15,
+                      height: 1.25,
                     ),
                   ),
                   CustomTextField(
-                    controller: taskController,
+                    controller: taskNameController,
                     hint: "What do you need to do?",
                     autoFocused: false,
                     minLines: 1,
                     maxLines: 1,
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 10),
                   Text(
                     "Notes (optional)",
-                    style: GoogleFonts.googleSansFlex(
+                    style: GoogleFonts.figtree(
                       color: AppColors.darkNavyText,
-                      fontWeight: const FontWeight(700),
-                      fontSize: 14,
+                      fontWeight: const FontWeight(600),
+                      fontSize: 15,
+                      height: 1.25,
                     ),
                   ),
                   CustomTextField(
@@ -145,11 +123,11 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                     minLines: 3,
                     maxLines: 3,
                   ),
-                  const SizedBox(height: 7),
+                  const SizedBox(height: 8),
                 ],
               ),
               Row(
-                spacing: 10,
+                spacing: 8,
                 children: [
                   Expanded(
                     child: TaskDatePicker(
@@ -176,14 +154,18 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                   });
                 },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Icon(Icons.notifications, color: AppColors.mutedText),
-                  const SizedBox(width: 10),
+                  const Icon(
+                    Icons.notifications_outlined,
+                    color: AppColors.mutedText,
+                  ),
+                  const SizedBox(width: 11),
                   Text(
                     "Remind me",
-                    style: GoogleFonts.googleSansFlex(
+                    style: GoogleFonts.figtree(
                       fontSize: 14,
                       fontWeight: const FontWeight(500),
                       color: AppColors.darkNavyText,
@@ -200,9 +182,16 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               InkWell(
-                onTap: createTask,
+                onTap: () => controller.addNewTask(
+                  name: taskNameController.text,
+                  notes: notesController.text,
+                  selectedDate: selectedDate,
+                  selectedTime: selectedTime,
+                  reminder: remindMe,
+                  category: selectedCategory,
+                ),
                 child: Container(
                   padding: const EdgeInsets.all(10),
                   decoration: const BoxDecoration(
@@ -216,14 +205,14 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                     children: [
                       const Icon(
                         Icons.add,
-                        size: 20,
+                        size: 25,
                         color: AppColors.whiteCards,
                       ),
                       Text(
                         "Create Task",
-                        style: GoogleFonts.googleSansFlex(
+                        style: GoogleFonts.figtree(
                           fontSize: 16,
-                          fontWeight: const FontWeight(500),
+                          fontWeight: const FontWeight(600),
                           color: AppColors.whiteCards,
                         ),
                       ),

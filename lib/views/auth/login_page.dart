@@ -89,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   color: AppColors.darkNavyText,
                   fontWeight: FontWeight.w800,
                   fontSize: 34,
-                  height: 1.1,
+                  height: 1.25,
                 ),
               ),
               Text(
@@ -98,7 +98,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   color: AppColors.lightText,
                   fontWeight: FontWeight.w400,
                   fontSize: 20,
-                  height: 1.2,
+                  height: 1.25,
                 ),
               ),
               const SizedBox(
@@ -184,7 +184,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   InkWell(
-                    onTap: () {},
+                    onTap: controller.goToForgotPass,
                     child: Text(
                       "Forgot Password?",
                       style: GoogleFonts.figtree(
@@ -206,7 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(14),
                     color: AppColors.primaryPurple,
                   ),
                   padding: const EdgeInsets.symmetric(
@@ -263,7 +263,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 onTap: () {},
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(14),
                     color: AppColors.whiteCards,
                     border: BoxBorder.all(color: AppColors.greyBorder),
                   ),

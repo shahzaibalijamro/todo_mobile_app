@@ -65,7 +65,7 @@ class AuthController extends GetxController {
       errorMsg.value = 'Cannot have empty fields!';
       return;
     }
-    final users = await utils.getSavedUsersInMemory();
+    final users = utils.getSavedUsersInMemory();
     User? user;
     for (final candidate in users) {
       if (candidate.email == email && candidate.password == password) {
@@ -95,6 +95,11 @@ class AuthController extends GetxController {
   void goToSignUp() {
     errorMsg.value = null;
     Get.toNamed(AppRoutes.register);
+  }
+
+  void goToForgotPass() {
+    errorMsg.value = null;
+    Get.toNamed(AppRoutes.forgotPass);
   }
 
   void goToLogin() {

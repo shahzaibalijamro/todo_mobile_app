@@ -22,11 +22,20 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: SafeArea(
-        child: ListView(
+        child: Column(
           children: [
+            const SizedBox(
+              height: 13,
+            ),
             const MyAppBar(),
+            const SizedBox(
+              height: 18,
+            ),
             ProgressSection(),
-            TasksSection(),
+            const SizedBox(
+              height: 18,
+            ),
+            Expanded(child: TasksSection()),
           ],
         ),
       ),

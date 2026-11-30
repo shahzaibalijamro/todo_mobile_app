@@ -6,8 +6,6 @@ import 'package:ticked/constants/colors.dart';
 import 'package:ticked/constants/vectors.dart';
 import 'package:ticked/controllers/auth_controller.dart';
 
-import 'dart:math' as math;
-
 import 'package:ticked/widgets/text_field.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -105,7 +103,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   color: AppColors.darkNavyText,
                   fontWeight: FontWeight.w800,
                   fontSize: 34,
-                  height: 1.1,
+                  height: 1.25,
                 ),
               ),
               Text(
@@ -114,7 +112,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   color: AppColors.lightText,
                   fontWeight: FontWeight.w400,
                   fontSize: 20,
-                  height: 1.2,
+                  height: 1.25,
                 ),
               ),
               const SizedBox(
@@ -225,7 +223,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(14),
                     color: AppColors.primaryPurple,
                   ),
                   padding: const EdgeInsets.symmetric(

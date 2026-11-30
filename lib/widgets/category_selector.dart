@@ -32,12 +32,13 @@ class _CategorySelectorState extends State<CategorySelector> {
         spacing: 7,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 5),
+          const SizedBox(height: 10),
           Text(
             "Category",
-            style: GoogleFonts.googleSansFlex(
+            style: GoogleFonts.figtree(
               color: AppColors.darkNavyText,
-              fontWeight: const FontWeight(700),
+              fontSize: 15,
+              fontWeight: const FontWeight(600),
             ),
           ),
           Wrap(
@@ -78,7 +79,7 @@ class _CategorySelectorState extends State<CategorySelector> {
                         ),
                         Text(
                           "Work",
-                          style: GoogleFonts.googleSansFlex(
+                          style: GoogleFonts.figtree(
                             color: AppColors.darkNavyText,
                             fontWeight: const FontWeight(500),
                             fontSize: 12,
@@ -125,7 +126,7 @@ class _CategorySelectorState extends State<CategorySelector> {
                         ),
                         Text(
                           "Personal",
-                          style: GoogleFonts.googleSansFlex(
+                          style: GoogleFonts.figtree(
                             color: AppColors.darkNavyText,
                             fontWeight: const FontWeight(500),
                             fontSize: 12,
@@ -172,7 +173,7 @@ class _CategorySelectorState extends State<CategorySelector> {
                         ),
                         Text(
                           "Health",
-                          style: GoogleFonts.googleSansFlex(
+                          style: GoogleFonts.figtree(
                             color: AppColors.darkNavyText,
                             fontWeight: const FontWeight(500),
                             fontSize: 12,
@@ -219,7 +220,7 @@ class _CategorySelectorState extends State<CategorySelector> {
                         ),
                         Text(
                           "Learning",
-                          style: GoogleFonts.googleSansFlex(
+                          style: GoogleFonts.figtree(
                             color: AppColors.darkNavyText,
                             fontWeight: const FontWeight(500),
                             fontSize: 12,

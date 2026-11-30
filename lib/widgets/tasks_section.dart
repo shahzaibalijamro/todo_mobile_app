@@ -17,16 +17,19 @@ class TasksSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.max,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
               "My Tasks",
-              style: GoogleFonts.googleSansFlex(
+              style: GoogleFonts.figtree(
                 fontWeight: FontWeight.w700,
-                fontSize: 22,
+                fontSize: 20,
                 color: AppColors.darkNavyText,
+                height: 1.25,
               ),
             ),
             Row(
@@ -39,7 +42,7 @@ class TasksSection extends StatelessWidget {
                   onPressed: () {},
                   label: Text(
                     "See all",
-                    style: GoogleFonts.googleSansFlex(
+                    style: GoogleFonts.figtree(
                       fontWeight: FontWeight.w600,
                       color: AppColors.primaryPurple,
                       fontSize: 16,
@@ -60,43 +63,43 @@ class TasksSection extends StatelessWidget {
           if (taskList.isEmpty) {
             return Column(
               children: [
-                const SizedBox(height: 20),
+                const SizedBox(
+                  height: 10,
+                ),
                 Center(
                   child: Lottie.asset(
                     AppAnimations.nothingAnimation,
-                    height: 250,
+                    height: 200,
                   ),
                 ),
                 Center(
                   child: Text(
                     "No tasks yet",
-                    style: GoogleFonts.googleSansFlex(
+                    style: GoogleFonts.figtree(
                       color: AppColors.mutedText,
                       fontSize: 24,
                     ),
                   ),
                 ),
-                const SizedBox(height: 50),
+                const SizedBox(height: 10),
               ],
             );
           }
 
-          return ListView.builder(
-            // This list is inside the page's main ListView. Let it take only
-            // the space its rows need and let the parent handle scrolling.
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.only(top: 10, bottom: 50),
-            itemBuilder: (context, index) {
-              final Task currentTask = taskList[index];
-              return TaskTile(
-                currentTask: currentTask,
-                currentIndex: index,
-                toggleTaskStatus: controller.toggleTaskStatus,
-                openModalSheet: controller.openModalSheet,
-              );
-            },
-            itemCount: taskList.length,
+          return Expanded(
+            child: ListView.builder(
+              shrinkWrap: true,
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.only(bottom: 22),
+              itemBuilder: (context, index) {
+                final Task currentTask = taskList[index];
+                return TaskTile(
+                  currentTask: currentTask,
+                  currentIndex: index,
+                );
+              },
+              itemCount: taskList.length,
+            ),
           );
         }),
       ],

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:get/get.dart';
 import 'package:ticked/constants/pref_keys.dart';
 import 'package:ticked/controllers/auth_controller.dart';
@@ -11,6 +12,17 @@ class TaskController extends GetxController {
   final AuthController authController = Get.find<AuthController>();
   RxList<Task> taskList = <Task>[].obs;
   RxBool isLoading = true.obs;
+  RxnInt selectedTaskIndex = RxnInt();
+
+  Task? get selectedTask =>
+      selectedTaskIndex.value != null ? taskList[selectedTaskIndex.value!] : null;
+
+  int get totalTasks => taskList.length;
+
+  int get completedTasks =>
+      taskList.where((element) => element.isCompleted).length;
+
+  double get progress => totalTasks == 0 ? 0 : completedTasks / totalTasks;
 
   @override
   void onInit() {
@@ -37,14 +49,64 @@ class TaskController extends GetxController {
     taskList.value = tasks;
   }
 
-  void addNewTask(Task newTask) {
-    taskList.add(newTask);
-    updateTasksInMemory();
+  DateTime _combineDateAndTime(DateTime date, TimeOfDay time) {
+    return DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
   }
 
-  void editTask(Task newTask, int index) {
-    taskList[index] = newTask;
+  void addNewTask({
+    required String name,
+    required String notes,
+    required DateTime selectedDate,
+    required TimeOfDay selectedTime,
+    required bool reminder,
+    required Category category,
+  }) {
+    if (name.trim().isEmpty) {
+      return;
+    }
+
+    taskList.add(
+      Task(
+        name: name,
+        notes: notes,
+        day: _combineDateAndTime(selectedDate, selectedTime),
+        reminder: reminder,
+        category: category,
+      ),
+    );
     updateTasksInMemory();
+    Get.back();
+  }
+
+  void editTask({
+    required String name,
+    required String notes,
+    required DateTime selectedDate,
+    required TimeOfDay selectedTime,
+    required bool reminder,
+    required Category category,
+  }) {
+    final int? index = selectedTaskIndex.value;
+    if (name.trim().isEmpty || index == null) {
+      return;
+    }
+
+    taskList[index] = Task(
+      name: name,
+      notes: notes,
+      day: _combineDateAndTime(selectedDate, selectedTime),
+      reminder: reminder,
+      category: category,
+      isCompleted: taskList[index].isCompleted,
+    );
+    updateTasksInMemory();
+    Get.back();
   }
 
   void toggleTaskStatus(int index) {
@@ -54,14 +116,11 @@ class TaskController extends GetxController {
   }
 
   void openModalSheet({bool forEdit = false, int? index}) {
+    if (forEdit) {
+      selectedTaskIndex.value = index;
+    }
     Get.bottomSheet(
-      forEdit
-          ? EditTaskSheet(
-              onEditTask: editTask,
-              currentTask: taskList[index!],
-              index: index,
-            )
-          : AddTaskSheet(onCreateTask: addNewTask),
+      forEdit ? const EditTaskSheet() : const AddTaskSheet(),
       isScrollControlled: true,
       ignoreSafeArea: false,
       isDismissible: false,

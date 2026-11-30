@@ -126,11 +126,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
           filled: true,
           border: InputBorder.none,
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none,
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(14),
             borderSide: const BorderSide(
               color: AppColors.dragHandleColor,
               width: 0.5,

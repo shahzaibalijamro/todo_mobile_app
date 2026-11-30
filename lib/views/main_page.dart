@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:ticked/constants/colors.dart';
 import 'package:ticked/controllers/main_controller.dart';
 import 'package:ticked/controllers/task_controller.dart';
+import 'package:ticked/widgets/custom_nav_bar.dart';
 
 enum Screen { home, calendar, focus, profile }
 
@@ -48,18 +49,11 @@ class _MainScreenState extends State<MainScreen> {
           return screens[currentIndex];
         }),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        enableFeedback: true,
-        showSelectedLabels: false,
-        selectedItemColor: AppColors.primaryPurple,
-        unselectedItemColor: AppColors.mutedText,
-        showUnselectedLabels: false,
-        iconSize: 30,
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.whiteCards,
-        currentIndex: controller.currentScreenIndex.value,
-        onTap: controller.switchScreens,
-        items: controller.navItems,
+      bottomNavigationBar: Obx(
+        () => CustomNavBar(
+          currentIndex: controller.currentScreenIndex.value,
+          onTap: controller.switchScreens,
+        ),
       ),
     );
   }
