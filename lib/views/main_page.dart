@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ticked/constants/colors.dart';
+import 'package:ticked/controllers/focus_controller.dart';
 import 'package:ticked/controllers/main_controller.dart';
+import 'package:ticked/controllers/profile_controller.dart';
 import 'package:ticked/controllers/task_controller.dart';
 import 'package:ticked/widgets/custom_nav_bar.dart';
 
@@ -17,6 +19,8 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   final MainController controller = Get.put(MainController());
   final TaskController taskController = Get.put(TaskController());
+  final FocusController focusController = Get.put(FocusController());
+  final ProfileController profileController = Get.put(ProfileController());
 
   @override
   void initState() {

@@ -13,7 +13,7 @@ class MainController extends GetxController {
   List<Widget> get screens => [
     HomeScreen(),
     const CalendarScreen(),
-    const FocusScreen(),
-    const ProfileScreen(),
+    FocusScreen(),
+    ProfileScreen(),
   ];
 }

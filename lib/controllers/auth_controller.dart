@@ -54,6 +54,123 @@ class AuthController extends GetxController {
   void logOut() async {
     await utils.removeKeyFromPrefs(key: AppPrefKeys.user);
     Get.offAllNamed(AppRoutes.login);
+    user.value = null;
+  }
+
+  Future<String?> updateProfile({
+    required String name,
+    required String email,
+  }) async {
+    final User? currentUser = user.value;
+    if (currentUser == null) {
+      return 'No active user found.';
+    }
+
+    final String trimmedName = name.trim();
+    final String trimmedEmail = email.trim();
+    final String oldEmail = currentUser.email;
+    final bool hasEmailChanged =
+        oldEmail.toLowerCase() != trimmedEmail.toLowerCase();
+
+    final List<User> users = utils.getSavedUsersInMemory();
+    if (hasEmailChanged) {
+      final bool isDuplicate = users.any(
+        (candidate) =>
+            candidate.email.toLowerCase() == trimmedEmail.toLowerCase(),
+      );
+      if (isDuplicate) {
+        return 'An account with this email already exists.';
+      }
+    }
+
+    final User updatedUser = User(
+      name: trimmedName,
+      email: trimmedEmail,
+      password: currentUser.password,
+    );
+
+    final int existingIndex = users.indexWhere(
+      (candidate) => candidate.email.toLowerCase() == oldEmail.toLowerCase(),
+    );
+    if (existingIndex != -1) {
+      users[existingIndex] = updatedUser;
+    } else {
+      users.add(updatedUser);
+    }
+
+    await utils.storeStringListInPrefs(
+      key: AppPrefKeys.users,
+      value: users.map((e) => e.toJSON()).toList(),
+    );
+
+    if (utils.getStringFromPrefs(key: AppPrefKeys.user) != null) {
+      await utils.storeStringInPrefs(
+        key: AppPrefKeys.user,
+        value: updatedUser.toJSON(),
+      );
+    }
+
+    if (oldEmail != trimmedEmail) {
+      await _migrateUserPrefs(oldEmail: oldEmail, newEmail: trimmedEmail);
+    }
+
+    user.value = updatedUser;
+    return null;
+  }
+
+  Future<void> _migrateUserPrefs({
+    required String oldEmail,
+    required String newEmail,
+  }) async {
+    final List<String> oldTasks = utils.getStringList(
+      key: AppPrefKeys.userTasks(oldEmail),
+    );
+    if (oldTasks.isNotEmpty) {
+      await utils.storeStringListInPrefs(
+        key: AppPrefKeys.userTasks(newEmail),
+        value: oldTasks,
+      );
+    }
+    await utils.removeKeyFromPrefs(key: AppPrefKeys.userTasks(oldEmail));
+
+    final bool? oldRemindersEnabled = utils.getBoolFromPrefs(
+      key: AppPrefKeys.userRemindersEnabled(oldEmail),
+    );
+    if (oldRemindersEnabled != null) {
+      await utils.storeBoolInPrefs(
+        key: AppPrefKeys.userRemindersEnabled(newEmail),
+        value: oldRemindersEnabled,
+      );
+      await utils.removeKeyFromPrefs(
+        key: AppPrefKeys.userRemindersEnabled(oldEmail),
+      );
+    }
+
+    final int? oldHour = utils.getIntFromPrefs(
+      key: AppPrefKeys.userDefaultReminderHour(oldEmail),
+    );
+    if (oldHour != null) {
+      await utils.storeIntInPrefs(
+        key: AppPrefKeys.userDefaultReminderHour(newEmail),
+        value: oldHour,
+      );
+      await utils.removeKeyFromPrefs(
+        key: AppPrefKeys.userDefaultReminderHour(oldEmail),
+      );
+    }
+
+    final int? oldMinute = utils.getIntFromPrefs(
+      key: AppPrefKeys.userDefaultReminderMinute(oldEmail),
+    );
+    if (oldMinute != null) {
+      await utils.storeIntInPrefs(
+        key: AppPrefKeys.userDefaultReminderMinute(newEmail),
+        value: oldMinute,
+      );
+      await utils.removeKeyFromPrefs(
+        key: AppPrefKeys.userDefaultReminderMinute(oldEmail),
+      );
+    }
   }
 
   void signUp({

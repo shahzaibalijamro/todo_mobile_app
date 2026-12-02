@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ticked/constants/colors.dart';
+import 'package:ticked/controllers/profile_controller.dart';
 import 'package:ticked/controllers/task_controller.dart';
 import 'package:ticked/models/task_model.dart';
 import 'package:ticked/widgets/category_selector.dart';
@@ -19,15 +20,23 @@ class AddTaskSheet extends StatefulWidget {
 
 class _AddTaskSheetState extends State<AddTaskSheet> {
   final TaskController controller = Get.find<TaskController>();
+  final ProfileController profileController = Get.find<ProfileController>();
   final taskNameController = TextEditingController();
   final notesController = TextEditingController();
 
   DateTime selectedDate = DateTime.now();
-  TimeOfDay selectedTime = TimeOfDay.now();
+  late TimeOfDay selectedTime;
 
-  bool remindMe = true;
+  late bool remindMe;
 
   Category selectedCategory = Category.work;
+
+  @override
+  void initState() {
+    super.initState();
+    remindMe = profileController.isRemindersEnabled.value;
+    selectedTime = profileController.defaultReminderTime.value;
+  }
 
   @override
   void dispose() {
@@ -138,6 +147,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                   ),
                   Expanded(
                     child: TaskTimePicker(
+                      selectedTime: selectedTime,
                       onTimeSelected: (time) {
                         selectedTime = time;
                       },

@@ -21,4 +21,11 @@ class AppColors {
   static const Color learningBackgroundColor = Color(0xFFfdeaf1);
   static const Color learningIndicatorColor = Color(0xFFe94b8f);
   static const Color dragHandleColor = Color(0xFFb9bad2);
+  static const Color cardShadow = Color(0x0D090D36);
+  static const Color dividerColor = Color(0xFFEEF0FA);
+  static const Color logoutBg = Color(0xFFFEFBFC);
+  static const Color logoutBorder = Color(0xFFF3C4C4);
+  static const Color logoutRed = Color(0xFFE53935);
+  static const Color errorBg = Color(0xFFFDECEC);
+  static const Color errorText = Color(0xFFD32F2F);
 }

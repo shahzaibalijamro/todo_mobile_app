@@ -1,300 +1,373 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ticked/constants/colors.dart';
-import 'package:ticked/controllers/auth_controller.dart';
-import 'package:ticked/utils/date_time_utils.dart';
-import 'package:ticked/widgets/app_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ticked/constants/colors.dart';
+import 'package:ticked/controllers/profile_controller.dart';
+import 'package:ticked/widgets/app_bar.dart';
 import 'package:ticked/widgets/custom_toggle.dart';
 
-class ProfileScreen extends StatefulWidget {
-  const new({super.key});
+class ProfileScreen extends StatelessWidget {
+  ProfileScreen({super.key});
 
-  @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
-}
+  final ProfileController controller = Get.find<ProfileController>();
 
-class _ProfileScreenState extends State<ProfileScreen> {
-  final AuthController controller = Get.find<AuthController>();
-  TextEditingController emailController = TextEditingController();
-  bool remindMe = true;
+  Widget _buildProfileHeader() {
+    return Column(
+      children: [
+        Container(
+          width: 104,
+          height: 104,
+          decoration: const BoxDecoration(
+            color: AppColors.paleLavender,
+            shape: BoxShape.circle,
+          ),
+          child: const Center(
+            child: Icon(
+              Icons.person_rounded,
+              size: 62,
+              color: AppColors.primaryPurple,
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Obx(() {
+          final String name = controller.userName;
+          final String email = controller.userEmail;
+          return Column(
+            children: [
+              Text(
+                name,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.figtree(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.darkNavyText,
+                  height: 1.25,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                email,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.figtree(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.mutedText,
+                  height: 1.3,
+                ),
+              ),
+            ],
+          );
+        }),
+      ],
+    );
+  }
 
-  @override
-  void dispose() {
-    super.dispose();
-    emailController.dispose();
+  Widget _buildSectionTitle(String title) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        title,
+        style: GoogleFonts.figtree(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: AppColors.darkNavyText,
+          height: 1.25,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAccountRow({
+    required IconData icon,
+    required String label,
+    required String value,
+    required VoidCallback onTap,
+    required BorderRadius borderRadius,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: borderRadius,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: 22,
+              color: AppColors.mutedText,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: GoogleFonts.figtree(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.darkNavyText,
+                      height: 1.25,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    value,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.figtree(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.mutedText,
+                      height: 1.25,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            const Icon(
+              Icons.edit_outlined,
+              size: 20,
+              color: AppColors.mutedText,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAccountCard() {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.whiteCards,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: const [
+          BoxShadow(
+            color: AppColors.cardShadow,
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Obx(() {
+        final String name = controller.userName;
+        final String email = controller.userEmail;
+        return Column(
+          children: [
+            _buildAccountRow(
+              icon: Icons.person_outline_rounded,
+              label: 'Name',
+              value: name,
+              onTap: controller.openEditNameSheet,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(18),
+              ),
+            ),
+            Container(
+              height: 1,
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              color: AppColors.dividerColor,
+            ),
+            _buildAccountRow(
+              icon: Icons.mail_outline_rounded,
+              label: 'Email',
+              value: email,
+              onTap: controller.openEditEmailSheet,
+              borderRadius: const BorderRadius.vertical(
+                bottom: Radius.circular(18),
+              ),
+            ),
+          ],
+        );
+      }),
+    );
+  }
+
+  Widget _buildPreferencesCard(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.whiteCards,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: const [
+          BoxShadow(
+            color: AppColors.cardShadow,
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.notifications_none_rounded,
+                  size: 22,
+                  color: AppColors.mutedText,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    'Task reminders',
+                    style: GoogleFonts.figtree(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.darkNavyText,
+                      height: 1.25,
+                    ),
+                  ),
+                ),
+                Obx(() {
+                  final bool isEnabled = controller.isRemindersEnabled.value;
+                  return CustomToggle(
+                    value: isEnabled,
+                    onChanged: (value) =>
+                        controller.toggleReminders(isEnabled: value),
+                  );
+                }),
+              ],
+            ),
+          ),
+          Container(
+            height: 1,
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            color: AppColors.dividerColor,
+          ),
+          Obx(() {
+            final bool isEnabled = controller.isRemindersEnabled.value;
+            final String formattedTime = controller.formattedReminderTime;
+            return AnimatedOpacity(
+              opacity: isEnabled ? 1.0 : 0.45,
+              duration: const Duration(milliseconds: 200),
+              child: InkWell(
+                onTap: isEnabled
+                    ? () => controller.pickDefaultReminderTime(context: context)
+                    : null,
+                borderRadius: const BorderRadius.vertical(
+                  bottom: Radius.circular(18),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.access_time_rounded,
+                        size: 22,
+                        color: AppColors.mutedText,
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Default reminder time',
+                              style: GoogleFonts.figtree(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.darkNavyText,
+                                height: 1.25,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              formattedTime,
+                              style: GoogleFonts.figtree(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.mutedText,
+                                height: 1.25,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right_rounded,
+                        size: 24,
+                        color: AppColors.mutedText,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLogOutButton() {
+    return InkWell(
+      onTap: controller.confirmLogOut,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+        decoration: BoxDecoration(
+          color: AppColors.logoutBg,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: AppColors.logoutBorder,
+            width: 1.2,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: 8,
+          children: [
+            const Icon(
+              Icons.logout_rounded,
+              size: 20,
+              color: AppColors.logoutRed,
+            ),
+            Text(
+              'Log out',
+              style: GoogleFonts.figtree(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: AppColors.logoutRed,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      body: ListView(
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        children: [
-          const MyAppBar(),
-          const SizedBox(height: 10),
-          Column(
-            children: [
-              Container(
-                // padding: const EdgeInsets.symmetric(horizontal: 20),
-                width: 150,
-                height: 150,
-                decoration: BoxDecoration(
-                  color: AppColors.paleLavender,
-                  borderRadius: BorderRadius.circular(100),
-                ),
-                child: const Center(
-                  child: Icon(
-                    Icons.person,
-                    size: 120,
-                    color: AppColors.primaryPurple,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 15),
-              Obx(() {
-                final name = controller.user.value!.name;
-                return Text(
-                  name,
-                  style: GoogleFonts.googleSansFlex(
-                    fontSize: 30,
-                    fontWeight: const FontWeight(800),
-                    color: AppColors.darkNavyText,
-                  ),
-                );
-              }),
-              Obx(() {
-                final email = controller.user.value!.email;
-                return Text(
-                  email,
-                  style: GoogleFonts.googleSansFlex(
-                    fontSize: 22,
-                    fontWeight: const FontWeight(500),
-                    color: AppColors.mutedText,
-                  ),
-                );
-              }),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 5),
-            child: Text(
-              "Account",
-              style: GoogleFonts.googleSansFlex(
-                fontSize: 20,
-                fontWeight: const FontWeight(600),
-                color: AppColors.darkNavyText,
-              ),
-            ),
-          ),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-            decoration: BoxDecoration(
-              color: AppColors.whiteCards,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Column(
-              spacing: 20,
-              children: [
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.person_outline,
-                      size: 25,
-                      color: AppColors.mutedText,
-                    ),
-                    const SizedBox(width: 15),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Name",
-                          style: GoogleFonts.googleSansFlex(
-                            fontSize: 16,
-                            fontWeight: const FontWeight(600),
-                            color: AppColors.darkNavyText,
-                          ),
-                        ),
-                        Text(
-                          "Alex Morgan",
-                          style: GoogleFonts.googleSansFlex(
-                            fontSize: 16,
-                            fontWeight: const FontWeight(500),
-                            color: AppColors.mutedText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    const Icon(
-                      Icons.edit_outlined,
-                      size: 25,
-                      color: AppColors.mutedText,
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.email_outlined,
-                      size: 25,
-                      color: AppColors.mutedText,
-                    ),
-                    const SizedBox(width: 15),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Email",
-                          style: GoogleFonts.googleSansFlex(
-                            fontSize: 16,
-                            fontWeight: const FontWeight(600),
-                            color: AppColors.darkNavyText,
-                          ),
-                        ),
-                        Text(
-                          "alex@gmail.com",
-                          style: GoogleFonts.googleSansFlex(
-                            fontSize: 16,
-                            fontWeight: const FontWeight(500),
-                            color: AppColors.mutedText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    const Icon(
-                      Icons.edit_outlined,
-                      size: 25,
-                      color: AppColors.mutedText,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 5),
-            child: Text(
-              "Preference",
-              style: GoogleFonts.googleSansFlex(
-                fontSize: 20,
-                fontWeight: const FontWeight(600),
-                color: AppColors.darkNavyText,
-              ),
-            ),
-          ),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-            decoration: BoxDecoration(
-              color: AppColors.whiteCards,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Column(
-              spacing: 20,
-              children: [
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.notifications_outlined,
-                      size: 25,
-                      color: AppColors.mutedText,
-                    ),
-                    const SizedBox(width: 15),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Task reminders",
-                          style: GoogleFonts.googleSansFlex(
-                            fontSize: 16,
-                            fontWeight: const FontWeight(600),
-                            color: AppColors.darkNavyText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    CustomToggle(
-                      value: remindMe,
-                      onChanged: (value) {
-                        setState(() {
-                          remindMe = value;
-                        });
-                      },
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.schedule_outlined,
-                      size: 25,
-                      color: AppColors.mutedText,
-                    ),
-                    const SizedBox(width: 15),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Default reminder time",
-                          style: GoogleFonts.googleSansFlex(
-                            fontSize: 16,
-                            fontWeight: const FontWeight(600),
-                            color: AppColors.darkNavyText,
-                          ),
-                        ),
-                        Text(
-                          formatDateTimeIntoTime(DateTime.now()),
-                          style: GoogleFonts.googleSansFlex(
-                            fontSize: 15,
-                            fontWeight: const FontWeight(500),
-                            color: AppColors.mutedText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    const Icon(
-                      Icons.arrow_forward_ios,
-                      size: 25,
-                      color: AppColors.mutedText,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 15),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            child: TextButton.icon(
-              style: TextButton.styleFrom(
-                backgroundColor: const Color(0xFFfefbfc),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 20,
-                ),
-                side: const BorderSide(color: Colors.red),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              onPressed: controller.logOut,
-              label: Text(
-                "Log out",
-                style: GoogleFonts.googleSansFlex(color: Colors.red),
-              ),
-              icon: const Icon(Icons.logout_outlined, color: Colors.red),
-            ),
-          ),
-          const SizedBox(height: 30),
-        ],
+        child: Column(
+          children: [
+            const SizedBox(height: 13),
+            const MyAppBar(),
+            const SizedBox(height: 20),
+            _buildProfileHeader(),
+            const SizedBox(height: 24),
+            _buildSectionTitle('Account'),
+            const SizedBox(height: 10),
+            _buildAccountCard(),
+            const SizedBox(height: 20),
+            _buildSectionTitle('Preferences'),
+            const SizedBox(height: 10),
+            _buildPreferencesCard(context),
+            const SizedBox(height: 20),
+            _buildLogOutButton(),
+            const SizedBox(height: 40),
+          ],
+        ),
       ),
     );
   }

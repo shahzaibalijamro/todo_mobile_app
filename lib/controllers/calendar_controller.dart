@@ -62,11 +62,15 @@ class CalendarController extends GetxController {
 
   void selectDay(DateTime day) => selectedDate.value = day;
 
-  void goToPreviousWeek() =>
-      weekStart.value = weekStart.value.subtract(const Duration(days: 7));
+  void goToPreviousWeek() {
+    weekStart.value = weekStart.value.subtract(const Duration(days: 7));
+    selectedDate.value = selectedDate.value.subtract(const Duration(days: 7));
+  }
 
-  void goToNextWeek() =>
-      weekStart.value = weekStart.value.add(const Duration(days: 7));
+  void goToNextWeek() {
+    weekStart.value = weekStart.value.add(const Duration(days: 7));
+    selectedDate.value = selectedDate.value.add(const Duration(days: 7));
+  }
 
   String get monthYearLabel =>
       DateFormat('MMMM yyyy').format(selectedDate.value);

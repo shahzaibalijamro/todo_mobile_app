@@ -20,17 +20,32 @@ class CalendarScreen extends StatefulWidget {
 class _CalendarScreenState extends State<CalendarScreen> {
   final CalendarController controller = Get.put(CalendarController());
 
-  Widget _navButton(IconData icon, VoidCallback onTap) {
+  Widget _navButton(
+    IconData icon,
+    VoidCallback onTap, {
+    Offset iconOffset = Offset.zero,
+  }) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(50),
       child: Container(
-        padding: const EdgeInsets.all(10),
+        width: 35,
+        height: 35,
         decoration: BoxDecoration(
           color: AppColors.paleLavender,
           borderRadius: BorderRadius.circular(50),
         ),
-        child: Icon(icon, color: AppColors.primaryPurple, size: 14),
+        child: Center(
+          child: Transform.translate(
+            offset: iconOffset,
+            child: Icon(
+              icon,
+              color: AppColors.primaryPurple,
+              size: 16,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -44,25 +59,24 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
     return GestureDetector(
       onTap: () => controller.selectDay(day),
-      child: Column(
-        children: [
-          Text(
-            DateFormat('EEE').format(day),
-            style: GoogleFonts.figtree(
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-              color: AppColors.mutedText,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.primaryPurple : Colors.transparent,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Column(
+          children: [
+            Text(
+              DateFormat('EEE').format(day),
+              style: GoogleFonts.figtree(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                color: isSelected ? AppColors.whiteCards : AppColors.mutedText,
+              ),
             ),
-          ),
-          const SizedBox(height: 6),
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: isSelected ? AppColors.primaryPurple : Colors.transparent,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Center(
+            const SizedBox(height: 6),
+            Center(
               child: Text(
                 '${day.day}',
                 style: GoogleFonts.figtree(
@@ -74,25 +88,32 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 2,
-            children: dots
-                .map(
-                  (color) => Container(
-                    width: 5,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                )
-                .toList(),
-          ),
-        ],
+            const SizedBox(height: 4),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 2,
+              children: dots.isNotEmpty
+                  ? dots
+                        .map(
+                          (color) => Container(
+                            width: 5,
+                            height: 5,
+                            decoration: BoxDecoration(
+                              color: isSelected ? AppColors.whiteCards : color,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        )
+                        .toList()
+                  : [
+                      SizedBox(
+                        height: 5,
+                        width: 5,
+                      ),
+                    ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -114,6 +135,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
                   controller.monthYearLabel,
@@ -124,11 +146,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   ),
                 ),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   spacing: 8,
                   children: [
                     _navButton(
                       Icons.arrow_back_ios,
                       controller.goToPreviousWeek,
+                      iconOffset: const Offset(2, 0),
                     ),
                     _navButton(
                       Icons.arrow_forward_ios,
@@ -139,9 +163,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
               ],
             ),
             const SizedBox(height: 14),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: days.map((day) => _dayCell(day, selected)).toList(),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: days.map((day) => _dayCell(day, selected)).toList(),
+              ),
             ),
           ],
         ),
@@ -160,8 +187,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
             controller.selectedDayLabel,
             style: GoogleFonts.figtree(
               fontWeight: FontWeight.w700,
-              fontSize: 20,
+              fontSize: 21,
               color: AppColors.darkNavyText,
+              height: 1.25,
             ),
           ),
           const SizedBox(height: 2),
@@ -170,6 +198,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             style: GoogleFonts.figtree(
               fontWeight: FontWeight.w500,
               fontSize: 15,
+              height: 1.25,
               color: AppColors.mutedText,
             ),
           ),
@@ -185,14 +214,25 @@ class _CalendarScreenState extends State<CalendarScreen> {
       if (tasks.isEmpty) {
         return Column(
           children: [
-            Lottie.asset(AppAnimations.nothingAnimation, height: 200),
-            Text(
-              'No tasks for this day',
-              style: GoogleFonts.figtree(
-                color: AppColors.mutedText,
-                fontSize: 20,
+            const SizedBox(
+              height: 10,
+            ),
+            Center(
+              child: Lottie.asset(
+                AppAnimations.nothingAnimation,
+                height: 200,
               ),
             ),
+            Center(
+              child: Text(
+                "No tasks yet",
+                style: GoogleFonts.figtree(
+                  color: AppColors.mutedText,
+                  fontSize: 24,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
           ],
         );
       }
@@ -223,11 +263,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
       children: [
         const SizedBox(height: 13),
         const MyAppBar(),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
         _weekStripCard(),
         const SizedBox(height: 20),
         _selectedDayHeader(),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         Expanded(child: _taskList()),
       ],
     );
