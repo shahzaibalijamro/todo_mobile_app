@@ -1,12 +1,20 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ticked/constants/pages.dart';
 import 'package:ticked/controllers/api_controller.dart';
 import 'package:ticked/controllers/auth_controller.dart';
 import 'package:ticked/controllers/utils_controller.dart';
+import 'package:ticked/firebase_options.dart';
 import 'package:ticked/views/auth/splash_screen.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  debugPrint('Firebase initialized successfully!');
+  debugPrint('Project ID: ${Firebase.app().options.projectId}');
   final utils = Get.put(AppUtils(), permanent: true);
   await utils.initPrefs();
   Get.put(ApiController(), permanent: true);

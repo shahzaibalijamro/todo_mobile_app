@@ -1,4 +1,4 @@
-package com.example.ticked
+package com.shahzaibalijamro.ticked
 
 import io.flutter.embedding.android.FlutterActivity
 

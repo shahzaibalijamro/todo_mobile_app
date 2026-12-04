@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "45232906797",
+    "project_id": "shahzaibalijamro-ticked",
+    "storage_bucket": "shahzaibalijamro-ticked.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45232906797:android:2b9a7e768b1f5b7a520ea4",
+        "android_client_info": {
+          "package_name": "com.shahzaibalijamro.ticked"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCN0e-I8vhn5KXnktayDMPBvrQeKbwcNiM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
